@@ -1,0 +1,122 @@
+﻿@page
+@model Project2.Pages.TechShopModel
+@{
+}
+<h1>Raghav's Tech Shop</h1>
+<div asp-validation-summary="All"></div>
+<form method="post">
+    @{
+        var Message = "Welcome!";
+        if (DateTime.Now.Hour > 12)
+        {
+            Message += " Good Afternoon";
+        }
+        else
+        {
+            Message += " Good Morning";
+        }
+    }
+    <h2>@Message</h2>
+
+    <p>
+        Name: <input type="text" asp-for="Name" />
+        Delivery Address: <input type="text" asp-for="Address" />
+    </p>
+    <table class="table">
+        <thead>
+            <tr><th>Tech</th><th>Starting Price</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>Smartphone</td><td>$599.99</td></tr>
+            <tr><td>Laptop</td><td>$899.99</td></tr>
+            <tr><td>Tablet</td><td>$499.99</td></tr>
+        </tbody>
+    </table>
+    <p>
+        <input type="radio" asp-for="Tech" value="Smartphone" checked="checked" /> Smartphone<br />
+        <img src="Smartphone.jpg" alt="Smartphone" /><br /><br />
+        <input type="radio" asp-for="Tech" value="Laptop" /> Laptop<br />
+        <img src="Laptop.jpg" alt="Laptop" /><br /><br />
+        <input type="radio" asp-for="Tech" value="Tablet" /> Tablet<br />
+        <img src="Tablet.jpg" alt="Tablet" /><br />
+    </p>
+    <p>
+        Select a color:<br />
+        @{
+            foreach (string c in Model.ColourList)
+            {
+                <input type="radio" asp-for="Colour" value="@c" />
+                @c <br />
+            }
+        }
+    </p>
+
+    <p>
+        Configurations Available:<br />
+        <input type="checkbox" asp-for="RAM" /> +8GB RAM<br />
+        <input type="checkbox" asp-for="SSD" /> +512GB SSD<br />
+        <input type="checkbox" asp-for="Power" /> 70W Power Adapter<br />
+    </p>
+    Quantity: <select asp-for="Quantity">
+        @foreach (var c in Model.QuantityList)
+        {
+            <option value=@c> @c </option>
+        }
+    </select>
+    <p>
+        Delivery date: <input type="date" asp-for="DeliveryDate" />
+    </p>
+     <p>
+        <i style="color: red"> @Model.Message</i>
+    </p>
+
+    <p>
+        <input type="submit" value="OK" />
+    </p>
+    <p>
+        <table border="1" class="table-bordered"
+            @Model.TableHidden>
+            <tr>
+                <td>Name</td>
+                <td>@Model.Name</td>
+            </tr>
+            <tr>
+                <td>Address</td>
+                <td>@Model.Address</td>
+            </tr>
+            <tr>
+                <td>Product</td>
+                <td>@Model.Tech</td>
+            </tr>
+            <tr>
+                <td>Colour</td>
+                <td>@Model.Colour</td>
+            </tr>
+            <tr>
+                <td>Quantity</td>
+                <td>@Model.Quantity</td>
+            </tr>
+            <tr>
+                <td>Delivery Date</td>
+                <td>@Model.DeliveryDate.ToString("yyyy-MM-dd")</td>
+            </tr>
+            <tr>
+                <td>Configurations Added</td>
+            </tr>
+            <tr>
+                <td>8GB RAM</td>
+                <td>@(Model.RAM ? "+$100" : "")</td>
+            </tr>
+            <tr>
+                <td>512GB SSD</td>
+                <td>@(Model.SSD ? "+$75" : "")</td>
+            </tr>
+            <tr>
+                <td>70W Power Adapter</td>
+                <td>@(Model.Power ? "+$50" : "")</td>
+            </tr>
+        </table>
+    </p>
+    <p>Customer Information: @Model.CustomerInfo</p>
+    <p>Total Cost: @Model.TotalCostString</p>
+</form>

@@ -1,0 +1,137 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<div class="min-h-screen bg-gray-50 pb-24">
+    <header class="bg-gradient-to-br from-purple-600 via-purple-500 to-pink-500 pt-12 pb-24 px-6 rounded-b-[3rem] shadow-lg relative">
+        <div class="flex justify-between items-start mb-8">
+            <div class="flex items-center gap-2">
+                <i data-lucide="sparkles" class="text-white w-8 h-8"></i>
+                <h1 class="text-3xl font-bold text-white tracking-tight">Treasure Trails By Clemen-TeeHee</h1>
+            </div>
+            <a asp-page="/Profile" class="w-12 h-12 bg-white/20 backdrop-blur-md rounded-2xl flex items-center justify-center border border-white/30 hover:bg-white/30 transition-all">
+                <i data-lucide="user" class="text-white w-6 h-6"></i>
+            </a>
+        </div>
+
+        <div class="mb-8">
+            <p class="text-purple-100 text-lg">Welcome back,</p>
+            <h2 class="text-3xl font-bold text-white">@Model.UserName!</h2>
+        </div>
+
+        <div class="grid grid-cols-3 gap-4">
+            <div class="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/20 text-center">
+                <div class="text-2xl font-bold text-white">@Model.Points</div>
+                <div class="text-xs text-purple-100 uppercase tracking-wider font-medium">Points</div>
+            </div>
+            <div class="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/20 text-center">
+                <div class="text-2xl font-bold text-white">@Model.Badges</div>
+                <div class="text-xs text-purple-100 uppercase tracking-wider font-medium">Badges</div>
+            </div>
+            <div class="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/20 text-center">
+                <div class="text-2xl font-bold text-white">@Model.Visits</div>
+                <div class="text-xs text-purple-100 uppercase tracking-wider font-medium">Visits</div>
+            </div>
+        </div>
+    </header>
+
+    <main class="px-6 -mt-12 space-y-6">
+
+        @if (Model.ActiveQuest != null)
+        {
+            <div class="bg-gradient-to-br from-orange-500 to-pink-500 rounded-3xl shadow-2xl p-6 text-white relative overflow-hidden transition-all">
+                <div class="flex items-start justify-between mb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 bg-white/30 backdrop-blur-md rounded-2xl flex items-center justify-center">
+                            <i data-lucide="target" class="w-6 h-6 text-white"></i>
+                        </div>
+                        <div>
+                            <div class="text-[10px] text-white/80 font-bold uppercase tracking-widest">Active Quest</div>
+                            <h3 class="font-bold text-xl leading-tight">@Model.ActiveQuest.Title</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-5">
+                    <div class="flex items-center justify-between mb-2 text-sm">
+                        <span class="text-white/90">Progress</span>
+                        <span class="font-bold">@Model.ActiveQuest.Progress / @Model.ActiveQuest.Target</span>
+                    </div>
+                    <div class="w-full bg-white/30 rounded-full h-3 overflow-hidden">
+                        @{
+                            var progressPercent = (double)Model.ActiveQuest.Progress / Model.ActiveQuest.Target * 100;
+                        }
+                        <div class="bg-white h-full rounded-full transition-all duration-1000" style="width: @progressPercent%"></div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <a asp-page="/Scanner" class="flex items-center justify-center gap-2 bg-white/20 backdrop-blur-md rounded-2xl p-4 hover:bg-white/30 transition-all text-sm font-bold">
+                        <i data-lucide="scan" class="w-4 h-4"></i> Scan
+                    </a>
+                    <a asp-page="/Map" class="flex items-center justify-center gap-2 bg-white/20 backdrop-blur-md rounded-2xl p-4 hover:bg-white/30 transition-all text-sm font-bold">
+                        <i data-lucide="map-pin" class="w-4 h-4"></i> Map
+                    </a>
+                </div>
+            </div>
+        }
+
+        <a asp-page="/Onboarding" asp-route-mode="reset" class="block bg-gradient-to-r from-purple-600 via-pink-600 to-orange-500 text-white rounded-3xl p-6 text-center hover:shadow-2xl transition-all transform hover:scale-[1.02] active:scale-95 relative overflow-hidden">
+            <div class="absolute top-0 right-0 p-4 opacity-20">
+                <i data-lucide="sparkles" class="w-16 h-16 text-white"></i>
+            </div>
+            <div class="relative z-10">
+                <i data-lucide="sparkles" class="w-8 h-8 mx-auto mb-2 text-white"></i>
+                <div class="font-bold text-xl">Start Your Adventure</div>
+                <div class="text-sm text-white/90 mt-1">Begin a new themed treasure trail</div>
+            </div>
+        </a>
+
+        <section>
+            <h2 class="text-xl font-bold text-gray-900 mb-4">Quick Actions</h2>
+            <div class="grid grid-cols-2 gap-4">
+                <a asp-page="/TechShop" class="bg-gradient-to-br from-purple-500 to-purple-600 p-6 rounded-2xl text-white shadow-sm hover:shadow-md transition-all">
+                    <i data-lucide="shopping-bag" class="w-8 h-8 mb-3"></i>
+                    <div class="font-bold">Browse Shops</div>
+                </a>
+
+                <a asp-page="/Map" class="bg-gradient-to-br from-blue-500 to-blue-600 p-6 rounded-2xl text-white shadow-sm hover:shadow-md transition-all">
+                    <i data-lucide="map-pin" class="w-8 h-8 mb-3"></i>
+                    <div class="font-bold">Open Map</div>
+                </a>
+            </div>
+        </section>
+
+        <section class="pb-10">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-xl font-bold text-gray-900">Featured Shops</h2>
+                <a asp-page="/TechShop" class="text-purple-600 font-semibold text-sm">View All →</a>
+            </div>
+            <div class="grid gap-4">
+                @if (Model.FeaturedShops != null)
+                {
+                    @foreach (var shop in Model.FeaturedShops)
+                    {
+                        <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-gray-100 transition-all">
+                            <div class="h-40 bg-gray-200 relative flex items-center justify-center text-gray-400">
+                                <i data-lucide="image" class="w-12 h-12"></i>
+                            </div>
+                            <div class="p-4">
+                                <h3 class="font-bold text-gray-900">@shop.Name</h3>
+                                <p class="text-sm text-gray-600">@shop.Category</p>
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+        </section>
+    </main>
+</div>
+
+@section Scripts {
+    <script>
+        lucide.createIcons();
+    </script>
+}

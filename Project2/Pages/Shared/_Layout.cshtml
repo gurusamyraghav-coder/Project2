@@ -1,0 +1,44 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-gray-200 flex justify-center">
+    <main role="main" class="w-full max-w-md bg-white min-h-screen shadow-2xl relative pb-20">
+
+        @RenderBody()
+
+        <nav class="fixed bottom-0 w-full max-w-md bg-white border-t flex justify-around py-3 text-gray-500 z-50">
+            <a href="/Index" class="flex flex-col items-center">
+                <i data-lucide="home" class="w-6 h-6"></i>
+                <span class="text-[10px]">Home</span>
+            </a>
+            <a href="/Map" class="flex flex-col items-center">
+                <i data-lucide="map" class="w-6 h-6"></i>
+                <span class="text-[10px]">Map</span>
+            </a>
+            <a href="/Scanner" class="flex flex-col items-center">
+                <i data-lucide="scan-line" class="w-6 h-6"></i>
+                <span class="text-[10px]">Scan</span>
+            </a>
+            <a href="/Passport" class="flex flex-col items-center">
+                <i data-lucide="book-open" class="w-6 h-6"></i>
+                <span class="text-[10px]">Passport</span>
+            </a>
+            <a href="/Community" class="flex flex-col items-center">
+                <i data-lucide="users" class="w-6 h-6"></i>
+                <span class="text-[10px]">Community</span>
+            </a>
+        </nav>
+    </main>
+
+    <script>
+        // Use a simple timer to ensure icons load after DOM is ready
+        setTimeout(() => { lucide.createIcons(); }, 100);
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

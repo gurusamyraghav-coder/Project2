@@ -1,0 +1,115 @@
+﻿@page
+@model Project2.Pages.PassportModel
+@{
+    ViewData["Title"] = "My Passport";
+}
+
+<div class="min-h-screen bg-gray-50 pb-20">
+    <div class="bg-gradient-to-br from-yellow-500 via-orange-500 to-red-500 px-6 pt-12 pb-16 text-white shadow-lg">
+        <div class="flex items-center gap-4 mb-8">
+            <div class="w-16 h-16 bg-white/20 backdrop-blur-md rounded-2xl flex items-center justify-center border border-white/30">
+                <i data-lucide="award" class="w-10 h-10"></i>
+            </div>
+            <div>
+                <h1 class="text-3xl font-bold tracking-tight">My Passport</h1>
+                <p class="text-white/90 font-medium">@Model.UserName</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+            <div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 text-center border border-white/10">
+                <i data-lucide="trending-up" class="w-5 h-5 mx-auto mb-2 opacity-80"></i>
+                <div class="text-2xl font-bold">@Model.TotalPoints</div>
+                <div class="text-[10px] uppercase tracking-wider font-bold opacity-70">Points</div>
+            </div>
+            <div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 text-center border border-white/10">
+                <i data-lucide="calendar" class="w-5 h-5 mx-auto mb-2 opacity-80"></i>
+                <div class="text-2xl font-bold">@Model.TotalCheckins</div>
+                <div class="text-[10px] uppercase tracking-wider font-bold opacity-70">Visits</div>
+            </div>
+            <div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 text-center border border-white/10">
+                <i data-lucide="trophy" class="w-5 h-5 mx-auto mb-2 opacity-80"></i>
+                <div class="text-2xl font-bold">@Model.TotalBadges</div>
+                <div class="text-[10px] uppercase tracking-wider font-bold opacity-70">Badges</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="px-6 -mt-8 space-y-6">
+        <a asp-page="/Rewards" class="block bg-gradient-to-r from-purple-600 to-pink-500 rounded-[2rem] p-6 text-white shadow-xl hover:scale-[1.02] transition-transform active:scale-95">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
+                        <i data-lucide="gift" class="w-7 h-7"></i>
+                    </div>
+                    <div>
+                        <div class="text-xl font-bold leading-none mb-1">Redeem Rewards</div>
+                        <div class="text-white/80 text-sm font-medium">Use your @Model.TotalPoints points</div>
+                    </div>
+                </div>
+                <i data-lucide="chevron-right" class="w-6 h-6 opacity-50"></i>
+            </div>
+        </a>
+
+        <div class="bg-white rounded-[2rem] shadow-sm border border-gray-100 p-6">
+            <h2 class="text-xl font-bold text-gray-900 mb-6 flex items-center gap-2">
+                <i data-lucide="check-circle" class="w-5 h-5 text-green-500"></i> Earned Badges
+            </h2>
+
+            <div class="grid grid-cols-3 gap-6">
+                @foreach (var badge in Model.EarnedBadges)
+                {
+                    <div class="text-center group">
+                        <div class="w-20 h-20 rounded-full mx-auto mb-3 flex items-center justify-center text-white shadow-lg transition-transform group-hover:scale-110"
+                             style="background-color: @badge.Color">
+                            <i data-lucide="star" class="w-10 h-10 fill-white/20"></i>
+                        </div>
+                        <div class="font-bold text-xs text-gray-800">@badge.Name</div>
+                        <div class="text-[10px] text-gray-400 mt-1">@badge.EarnedDate</div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="bg-gray-100/50 rounded-[2rem] p-6">
+            <h2 class="text-lg font-bold text-gray-600 mb-4 flex items-center gap-2">
+                <i data-lucide="lock" class="w-4 h-4"></i> Badges to Unlock
+            </h2>
+            <div class="grid grid-cols-3 gap-6">
+                @foreach (var badge in Model.LockedBadges)
+                {
+                    <div class="text-center opacity-40 grayscale">
+                        <div class="w-20 h-20 rounded-full mx-auto mb-3 flex items-center justify-center border-4 border-dashed border-gray-400">
+                            <i data-lucide="award" class="w-8 h-8 text-gray-400"></i>
+                        </div>
+                        <div class="font-bold text-[10px] text-gray-600">@badge.Name</div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="bg-white rounded-[2rem] shadow-sm border border-gray-100 p-6">
+            <h2 class="text-xl font-bold text-gray-900 mb-4">Recent Activity</h2>
+            <div class="space-y-3">
+                @foreach (var checkin in Model.RecentCheckins)
+                {
+                    <div class="flex items-center justify-between p-4 bg-gray-50 rounded-2xl hover:bg-gray-100 transition-colors">
+                        <div>
+                            <div class="font-bold text-gray-900">@checkin.ShopName</div>
+                            <div class="text-xs text-gray-500 font-medium">@checkin.Date</div>
+                        </div>
+                        <div class="text-orange-600 font-black text-sm">
+                            +@checkin.Points PTS
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        lucide.createIcons();
+    </script>
+}

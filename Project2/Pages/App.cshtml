@@ -1,0 +1,50 @@
+﻿@page
+@model Project2.Pages.ShopsModel
+@{
+    ViewData["Title"] = "Shop Directory";
+}
+
+<div class="min-h-screen bg-gray-50">
+    <div class="bg-gradient-to-br from-purple-600 to-purple-800 px-6 pt-12 pb-8 text-white">
+        <h1 class="text-3xl font-bold mb-6">Shop Directory</h1>
+        
+        <form method="get">
+            <div class="relative">
+                <input type="text" name="SearchQuery" value="@Model.SearchQuery" 
+                       placeholder="Search shops..." 
+                       class="w-full pl-12 pr-4 py-4 rounded-2xl border-0 text-gray-900 text-lg shadow-lg" />
+                <button type="submit" class="absolute left-4 top-1/2 -translate-y-1/2">
+                    <i class="lucide-search text-gray-400"></i>
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div class="px-6 -mt-4 pb-6">
+        <div class="bg-white rounded-2xl shadow-lg p-4 mb-6 flex gap-2 overflow-x-auto">
+            <a href="?SelectedCategory=all" class="px-4 py-2 rounded-xl text-sm @(Model.SelectedCategory == "all" ? "bg-orange-500 text-white" : "bg-gray-100")">All</a>
+            <a href="?SelectedCategory=gaming" class="px-4 py-2 rounded-xl text-sm @(Model.SelectedCategory == "gaming" ? "bg-orange-500 text-white" : "bg-gray-100")">Gaming</a>
+            <a href="?SelectedCategory=food" class="px-4 py-2 rounded-xl text-sm @(Model.SelectedCategory == "food" ? "bg-orange-500 text-white" : "bg-gray-100")">Food</a>
+        </div>
+
+        <div class="space-y-4">
+            @foreach (var shop in Model.FilteredShops)
+            {
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md flex">
+                    <img src="@shop.ImageUrl" class="w-32 h-32 object-cover" />
+                    <div class="p-4 flex-1">
+                        <div class="flex justify-between items-start">
+                            <h3 class="font-bold text-lg">@shop.Name</h3>
+                            <span class="text-xs bg-purple-100 text-purple-700 px-2 py-1 rounded-full">@shop.Category</span>
+                        </div>
+                        <p class="text-sm text-gray-600 line-clamp-2">@shop.Description</p>
+                        @if (shop.HasPromotion)
+                        {
+                            <div class="mt-2 text-xs font-bold text-orange-600">🎁 Promotion Available</div>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
